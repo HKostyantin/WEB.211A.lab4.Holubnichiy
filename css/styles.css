@@ -1,0 +1,384 @@
+:root {
+  --main-color: #2e80e5; /* Основний колір */
+  --accent-color: #ff9b00; /* Акцентний колір */
+  --text-color: #222; /* Колір тексту */
+  --bg-light: #f5f5f5; /* Світлий фон */
+  --font-main: "Segoe UI", sans-serif; /* Основний шрифт */
+  --card-bg: #fff; /* Фон картки */
+  --shadow-small: 0 2px 8px rgba(0, 0, 0, 0.05); /* Мала тінь */
+  --shadow-medium: 0 4px 10px rgba(0, 0, 0, 0.1); /* Середня тінь */
+  --shadow-large: 0 8px 20px rgba(0, 0, 0, 0.2); /* Велика тінь */
+}
+/*
+* {
+  box-sizing: border-box; /* Модель блоків */
+/*  margin: 0; 
+/*  padding: 0;
+/*}*/
+
+body {
+  font-family: var(--font-main); /* Сімейство шрифтів */
+  color: var(--text-color); /* Колір тексту */
+  background: var(--bg-light); /* Колір фону */
+  line-height: 1.6; /* Висота рядка */
+  padding: 0 1rem; /* Відступи по краях */
+}
+
+.container {
+  max-width: 1000px; 
+  margin: auto; /* Центрування */
+}
+
+h2::first-letter {
+  color: var(--accent-color); /* Колір акценту */
+  font-size: 1.5em; /* Розмір літери */
+}
+
+h2,
+.menu-item h3 {
+  color: var(--main-color); /* Колір заголовку */
+}
+
+.registration-page h2,
+.questionary-page h2,
+.about-content .main-title {
+  text-align: center; /* Центрування тексту */
+  margin-top: 1.25rem; /* Верхній відступ */
+  margin-bottom: 1.25rem; /* Нижній відступ */
+}
+
+h1 i,
+h2 i,
+.nav a i {
+    margin-right: 0.5em; /* Відступ іконки */
+}
+
+.header,
+.footer {
+  text-align: center; /* Центрування тексту */
+  padding: 1rem 1.25rem; /* Внутрішні відступи */
+  background: var(--main-color); /* Колір фону */
+  color: white; /* Колір тексту */
+  border-radius: 10px; /* Скруглення кутів */
+  margin-top: 1.25rem; /* Верхній відступ */
+  margin-bottom: 1.25rem; /* Нижній відступ */
+}
+.header { margin-top: 0; } /* Без верхнього відступу */
+.footer { margin-bottom: 0; } /* Без нижнього відступу */
+
+
+
+
+
+
+
+
+
+
+.nav ul {
+  list-style: none; /* Без маркерів списку */
+  display: flex; /* Flex контейнер */
+  justify-content: center; /* Центрування елементів */
+  background: var(--card-bg); /* Колір фону */
+  padding: 0.6rem; /* Внутрішні відступи */
+  border-radius: 8px; /* Скруглення кутів */
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); /* Тінь */
+}
+
+.nav li {
+  margin:1rem; /* Горизонтальний відступ */
+}
+
+.nav a {
+  text-decoration: none; /* Без підкреслення */
+  color: var(--main-color); /* Колір посилання */
+  font-weight: bold; /* Жирний шрифт */
+  padding: 0.4rem 0.8rem; /* Внутрішні відступи */
+  border-radius: 6px; /* Скруглення кутів */
+  transition: 0.3s; /* Плавний перехід */
+}
+
+.nav a:hover,
+.nav a.active {
+  background: var(--accent-color); /* Колір фону */
+  color: white; /* Колір тексту */
+}
+
+.nav a.active {
+  background: var(--main-color); /* Колір фону */
+}
+.nav a.active:hover {
+  background: var(--accent-color); /* Колір фону */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*Регістрація*/
+
+.registration-page,
+.questionary-page,
+.info-section {
+  background: var(--card-bg); /* Колір фону */
+  border-radius: 10px; /* Скруглення кутів */
+  box-shadow: var(--shadow-medium); /* Тінь блоку */
+}
+
+.registration-page,
+.questionary-page {
+  margin: 1rem auto; /* Центрування та відступи */
+  padding: 1rem; /* Внутрішні відступи */
+}
+.registration-page { max-width: 500px; } /* Макс. ширина */
+.questionary-page { max-width: 700px; } /* Макс. ширина */
+
+
+.registration-page fieldset,
+.questionary-page fieldset {
+  padding: 1rem; /* Внутрішні відступи */
+  margin-bottom: 1rem; /* Нижній відступ */
+  border: 1px solid var(--bg-light); /* Товщина рамки */
+  border-radius: 8px; /* Скруглення кутів */
+}
+.registration-page fieldset { border: none; } /* Без рамки */
+.registration-page form, .questionary-page form { padding: 0; } /* Без відступів форми */
+
+
+.registration-page label,
+.user-info label {
+  display: block; /* Блоковий елемент */
+  margin-bottom: 0.5rem; /* Нижній відступ */
+  font-weight: bold; /* Жирний шрифт */
+  color: var(--text-color); /* Колір тексту */
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%; /* Повна ширина */
+  padding: 0.6rem; /* Внутрішні відступи */
+  margin-bottom: 0.6rem; /* Нижній відступ */
+  border: 1px solid #ccc; /* Товщина рамки */
+  border-radius: 6px; /* Скруглення кутів */
+  box-sizing: border-box; /* Модель блоків */
+  font-size: 1em; /* Розмір шрифту */
+  transition: border-color 0.3s; /* Плавний перехід */
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+  border-color: var(--accent-color); /* Колір рамки */
+  outline: none; /* Без обведення */
+  box-shadow: 0 0 5px rgba(255, 155, 0, 0.5); /* Тінь фокусу */
+}
+
+.questionary-page legend {
+  font-size: 1.2em; /* Розмір шрифту */
+  font-weight: bold; /* Жирний шрифт */
+  color: var(--accent-color); /* Колір тексту */
+  padding: 0.6rem; /* Горизонтальний відступ */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+button {
+  padding: 0.625rem 0.9375rem; 
+  border: none; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  font-weight: bold; 
+  transition: background-color 0.3s, transform 0.1s; 
+  margin-left: 0.625rem; 
+}
+button:first-child { margin-left: 0; } 
+
+.registration-page fieldset:last-of-type,
+.form-actions {
+  text-align: right;
+  padding-top: 0.625rem; 
+}
+
+button[type="submit"] {
+  background-color: var(--main-color); 
+  color: white; 
+}
+button[type="submit"]:hover {
+  background-color: #4a86d9; 
+  transform: translateY(-1px); 
+}
+
+button[type="reset"] {
+  background-color: #ccc; 
+  color: var(--text-color); 
+}
+button[type="reset"]:hover {
+  background-color: #b3b3b3; 
+  transform: translateY(-1px); 
+}
+
+
+
+
+
+
+
+
+
+
+.rating-options {
+  display: flex; /* Flex контейнер */
+  justify-content: space-around; /* Розподіл місця */
+  flex-wrap: wrap; /* Перенос елементів */
+  gap: 0.625rem; /* Відстань між елементами */
+  padding-top: 0.625rem; /* Верхній відступ */
+}
+
+.rating-options input[type="radio"] {
+  display: none; /* Приховати радіокнопки */
+}
+
+.rating-options label {
+  flex-grow: 1; /* Зростання елемента */
+  text-align: center; /* Центрування тексту */
+  padding: 0.5rem 0.625rem; /* Внутрішні відступи */
+  border: 2px solid var(--main-color); /* Колір рамки */
+  border-radius: 20px; /* Скруглення кутів */
+  cursor: pointer; /* Курсор */
+  background: var(--bg-light); /* Колір фону */
+  color: var(--main-color); /* Колір тексту */
+  transition: background 0.3s, color 0.3s, border-color 0.3s; /* Плавний перехід */
+  font-weight: bold; /* Жирний шрифт */
+}
+
+.rating-options input[type="radio"]:checked + label {
+  background: var(--accent-color); /* Колір фону */
+  color: white; /* Колір тексту */
+  border-color: var(--accent-color); /* Колір рамки */
+  transform: scale(1.05); /* Збільшення */
+}
+
+.rating-options label:hover {
+  background: #e0e0e0; /* Колір фону */
+}
+.rating-options input[type="radio"]:checked + label:hover {
+  background: var(--accent-color); /* Колір фону */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.menu-grid {
+  display: grid; /* Grid контейнер */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Шаблон стовпців */
+  gap: 1.875rem; /* Відстань між елементами */
+  padding: 1.25rem 0; /* Вертикальні відступи */
+}
+
+.menu-item {
+  background: var(--card-bg); /* Колір фону */
+  border-radius: 10px; /* Скруглення кутів */
+  box-shadow: var(--shadow-medium); /* Тінь картки */
+  padding: 0; /* Без внутрішніх відступів */
+  overflow: hidden; /* Обрізка вмісту */
+  text-align: center; /* Центрування тексту */
+  transition: transform 0.3s, box-shadow 0.3s; /* Плавний перехід */
+}
+
+.menu-item:hover {
+  transform: translateY(-5px); /* Зсув вгору */
+  box-shadow: var(--shadow-large); /* Велика тінь */
+}
+
+.menu-item img {
+  width: 100%; /* Повна ширина */
+  max-width: 100%; /* Макс. ширина */
+  height: 200px; /* Висота зображення */
+  object-fit: cover; /* Обрізка зображення */
+  border-bottom: 3px solid var(--accent-color); /* Колір рамки */
+}
+
+.menu-item h3 {
+  padding: 0.9375rem 0.625rem 0.3125rem; /* Внутрішні відступи */
+  margin: 0; /* Без зовнішніх відступів */
+}
+
+.menu-item .description {
+  color: #555; /* Колір тексту */
+  padding: 0 0.9375rem 0.625rem; /* Внутрішні відступи */
+  font-size: 0.95em; /* Розмір шрифту */
+}
+
+.menu-item .price {
+  font-weight: bold; /* Жирний шрифт */
+  color: var(--accent-color); /* Колір ціни */
+  font-size: 1.2em; /* Розмір шрифту */
+  padding: 0.625rem 0.9375rem 1.25rem; /* Внутрішні відступи */
+  border-top: 1px dashed #ddd; /* Лінія-розділювач */
+}
+
+
+
+
+
+
+
+
+/* Про нас */
+.about-content {
+  padding-top: 1.25rem; /* Верхній відступ */
+  padding-bottom: 1.25rem; /* Нижній відступ */
+}
+
+.info-section {
+  padding: 1.5625rem; /* Внутрішні відступи */
+  margin-bottom: 1.5625rem; /* Нижній відступ */
+  box-shadow: var(--shadow-small); /* Тінь блоку */
+  border-left: 5px solid var(--accent-color); /* Колір рамки */
+}
+
+.info-section h3 {
+  color: var(--main-color); /* Колір заголовку */
+  margin-top: 0; /* Без верхнього відступу */
+  margin-bottom: 0.625rem; /* Нижній відступ */
+  font-size: 1.8em; /* Розмір шрифту */
+}
+
+.info-section.values {
+  border-left-color: var(--main-color); /* Колір рамки */
+  background-color: var(--bg-light); /* Колір фону */
+}
+
+.info-section p {
+  line-height: 1.7; /* Висота рядка */
+  text-align: justify; /* Вирівнювання по ширині */
+}
+

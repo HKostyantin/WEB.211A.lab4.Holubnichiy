@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кафе Айсберг - Меню</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/Lab3.css">
+    <link rel="stylesheet" href="../css/lab3 add.css">
+    <link rel="stylesheet" href="../css/Home.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <i class="fa-solid fa-snowflake"></i>
+      <span>Кафе Айсберг</span>
+    </div>
+    <nav class="nav">
+      <ul>
+        <li><a href="../main.html">Головна</a></li>
+        <li><a href="../about us.html">Про нас</a></li>
+        <li><a href="main.html" class="active">Меню</a></li>
+        <li><a href="../questionary.html">Опитування</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <div class="nav-search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="navSearch" placeholder="Пошук...">
+      </div>
+      <button id="openCartPanel" class="nav-cart-btn" title="Кошик">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cartCount" class="cart-count">0</span>
+      </button>
+      <button id="scrollToAdminBtn" class="nav-auth-btn" style="display:none; margin-right: 0.5rem; background: #e74c3c;" onclick="document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'})">
+        <i class="fa-solid fa-screwdriver-wrench"></i> Адмін панель
+      </button>
+      <button id="openAuthModal" class="nav-auth-btn">
+        <i class="fa-solid fa-user"></i> Увійти
+      </button>
+    </div>  </div>
+</header>
+
+<main>
+
+<!-- Карусель -->
+<section class="carousel-section">
+  <h2 class="section-title"><i class="fa-solid fa-fire"></i> Гарячі пропозиції</h2>
+  <div class="carousel-wrapper">
+    <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Назад">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <div class="carousel-track-container">
+      <div class="carousel-track" id="carouselTrack"></div>
+    </div>
+    <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Вперед">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+  <div class="carousel-dots" id="carouselDots"></div>
+</section>
+
+<!-- Новини -->
+<section class="news-section container">
+  <h2 class="section-title"><i class="fa-solid fa-newspaper"></i> Новини</h2>
+  <div class="news-layout">
+    <aside class="news-sidebar" id="newsSidebar"></aside>
+    <div class="news-content-area" id="newsContentArea">
+      <div class="news-placeholder">
+        <i class="fa-solid fa-hand-pointer"></i>
+        <p>Оберіть новину зі списку, щоб прочитати</p>
+      </div>
+    </div>
+  </div>
+  <div class="news-legend">
+    <span class="legend-item normal"><i class="fa-solid fa-circle"></i> Звичайна</span>
+    <span class="legend-item important"><i class="fa-solid fa-circle"></i> Важлива</span>
+    <span class="legend-item very-important"><i class="fa-solid fa-circle"></i> Дуже важлива</span>
+  </div>
+</section>
+
+<!-- Кнопка фільтрів -->
+<button id="sortDrawerToggle" class="drawer-side-toggle" title="Відкрити фільтри">
+    <i class="fa-solid fa-chevron-right" id="drawerArrow"></i>
+</button>
+
+<!-- Меню -->
+<div class="container">
+    <div class="menu-title-row">
+      <h2>Наше меню</h2>
+      <div class="filter-buttons" id="filter-pannel">
+        <button class="filter-btn active" data-type="all">Усі</button>
+      </div>
+    </div>
+    <div id="menu-grid" class="menu-grid"></div>
+    <button id="moreBtn">Більше</button>
+</div>
+
+<!-- Графіки -->
+<div class="container">
+    <h2 class="section-title" style="justify-content:flex-start; margin-top:2rem;">
+        <i class="fa-solid fa-chart-pie"></i> Статистика меню
+    </h2>
+    <div style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-bottom:.8rem;">
+        <button class="chart-type-btn active" data-chart="pie"
+                style="padding:.45rem 1rem;border:2px solid var(--main-color);border-radius:20px;background:var(--main-color);color:#fff;font-weight:bold;font-size:.88em;cursor:pointer;margin-left:0;">
+            <i class="fa-solid fa-chart-pie"></i> Кругова
+        </button>
+        <button class="chart-type-btn" data-chart="bar"
+                style="padding:.45rem 1rem;border:2px solid var(--main-color);border-radius:20px;background:transparent;color:var(--main-color);font-weight:bold;font-size:.88em;cursor:pointer;margin-left:0;">
+            <i class="fa-solid fa-chart-column"></i> Гістограма
+        </button>
+        <button class="chart-type-btn" data-chart="line"
+                style="padding:.45rem 1rem;border:2px solid var(--main-color);border-radius:20px;background:transparent;color:var(--main-color);font-weight:bold;font-size:.88em;cursor:pointer;margin-left:0;">
+            <i class="fa-solid fa-chart-line"></i> Графік
+        </button>
+        <select id="metricSelect" style="padding:.4rem .8rem;border:1px solid #ccc;border-radius:6px;font-size:.9em;background:var(--card-bg);color:var(--text-color);cursor:pointer;margin-left:auto;">
+            <option value="count">Кількість позицій</option>
+            <option value="avg">Середня ціна</option>
+            <option value="total">Сума цін</option>
+        </select>
+    </div>
+    <div style="background:var(--card-bg);border-radius:10px;box-shadow:var(--shadow-medium);padding:1.5rem;margin-bottom:2rem;">
+        <canvas id="chartCanvas" height="120"></canvas>
+    </div>
+</div>
+
+<!-- Адмін панель -->
+<div id="adminPanel" class="container admin-panel" style="display:none;">
+    <h2 class="section-title" style="justify-content:flex-start; margin-top:2rem;">
+        <i class="fa-solid fa-screwdriver-wrench"></i> Панель адміністратора
+    </h2>
+    <div id="adminMsg" class="auth-message" style="display:none;"></div>
+    <button id="btn-add-item" class="admin-add-btn">
+        <i class="fa-solid fa-plus"></i> Додати страву
+    </button>
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr><th>ID</th><th>Назва</th><th>Категорія</th><th>Ціна</th><th>Популярність</th><th>Дії</th></tr>
+            </thead>
+            <tbody id="admin-menu-tbody"></tbody>
+        </table>
+    </div>
+</div>
+
+
+<div id="drawerOverlay" class="drawer-overlay"></div>
+
+
+<aside id="sortDrawer" class="sort-drawer">
+    <div class="sort-drawer-header">
+        <h3><i class="fa-solid fa-sliders"></i> Фільтри</h3>
+        <button id="sortDrawerClose" class="sort-drawer-close" title="Закрити">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <div class="drawer-section-label">Сортування</div>
+    <ul class="sort-list">
+        <li><button class="sort-option active" data-sort="none"><i class="fa-solid fa-minus"></i> без сортування</button></li>
+        <li><button class="sort-option" data-sort="name"><i class="fa-solid fa-arrow-down-a-z"></i> За назвою (А→Я)</button></li>
+        <li><button class="sort-option" data-sort="price-asc"><i class="fa-solid fa-arrow-up-wide-short"></i> За ціною (дешевше)</button></li>
+        <li><button class="sort-option" data-sort="price-desc"><i class="fa-solid fa-arrow-down-wide-short"></i> За ціною (дорожче)</button></li>
+    </ul>
+    <div class="drawer-section-label">Ціна (грн)</div>
+    <div class="drawer-price-section">
+        <div class="drawer-price-row">
+            <input type="number" id="min-price" class="price-input" placeholder="Ввід" min="0">
+            <span class="price-dash">-</span>
+            <input type="number" id="max-price" class="price-input" placeholder="До" min="0">
+        </div>
+        <button id="apply-price" class="apply-btn drawer-apply-btn"><i class="fa-solid fa-check"></i> Застосувати</button>
+        <button id="reset-price" class="reset-btn"><i class="fa-solid fa-rotate-left"></i> Скинути</button>
+        <p id="price-hint" class="price-hint"></p>
+    </div>
+</aside>
+</main>
+
+<footer class="footer">
+    <p>Україна, м. Чернівці, вул. Саксаганського 117</p>
+    <p>Телефон: +38 (063) 28 93 682</p>
+    <p>Наші соц мережі: <a href="https://instagram.com" style="color:#ffd;">instagram.com</a></p>
+    <p>Кафе Айсберг – місце, де ви можете знайти спокійне місце. З любов'ю та побажаннями!</p>
+    <p>&copy; 2025 Кафе Айсберг</p>
+</footer>
+
+<a id="scrollTopBtn" href="#top">↑</a>
+
+
+
+
+<div id="authModal" class="auth-modal-overlay" aria-hidden="true">
+    <div class="auth-modal">
+        <div class="auth-modal-header">
+            <h3><i class="fa-solid fa-user"></i> Акаунт</h3>
+            <button id="closeAuthModal" class="auth-modal-close" title="Закрити">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Вхід</button>
+            <button class="auth-tab" data-tab="register">Реєстрація</button>
+        </div>
+
+        <!-- Вхід -->
+        <div id="tab-login" class="auth-form">
+            <div class="auth-field">
+                <label for="login-email">Email <span class="required">*</span></label>
+                <input type="email" id="login-email" placeholder="example@gmail.com" autocomplete="email">
+                <span class="field-hint"></span>
+            </div>
+            <div class="auth-field">
+                <label for="login-pass">Пароль <span class="required">*</span></label>
+                <div class="pass-wrap">
+                    <input type="password" id="login-pass" placeholder="Введіть пароль" autocomplete="current-password">
+                    <button type="button" class="toggle-pass" data-target="login-pass"><i class="fa-solid fa-eye"></i></button>
+                </div>
+                <span class="field-hint"></span>
+            </div>
+            <button type="button" id="btn-login" class="auth-submit">
+                <i class="fa-solid fa-right-to-bracket"></i> Увійти
+            </button>
+            <p class="auth-hint">Немає акаунту?
+                <a href="#" onclick="document.querySelector('[data-tab=register]').click();return false;">Зареєструватись</a>
+            </p>
+        </div>
+
+        <div id="tab-register" class="auth-form" hidden>
+            <div class="auth-field">
+                <label for="reg-name">Ім'я <span class="required">*</span></label>
+                <input type="text" id="reg-name" placeholder="Ваше ім'я" autocomplete="given-name">
+                <span class="field-hint"></span>
+            </div>
+            <div class="auth-field">
+                <label for="reg-email">Email <span class="required">*</span></label>
+                <input type="email" id="reg-email" placeholder="example@gmail.com" autocomplete="email">
+                <span class="field-hint"></span>
+            </div>
+            <div class="auth-field">
+                <label for="reg-phone">Телефон</label>
+                <input type="tel" id="reg-phone" placeholder="+38 (___) ___ __ __" autocomplete="tel">
+                <span class="field-hint"></span>
+            </div>
+            <div class="auth-field">
+                <label for="reg-pass">Пароль <span class="required">*</span></label>
+                <div class="pass-wrap">
+                    <input type="password" id="reg-pass" placeholder="Мінімум 8 символів" autocomplete="new-password">
+                    <button type="button" class="toggle-pass" data-target="reg-pass"><i class="fa-solid fa-eye"></i></button>
+                </div>
+                <span class="field-hint">Велика + мала літера, цифра, спецсимвол (!@#$...)</span>
+            </div>
+            <div class="auth-field">
+                <label for="reg-pass-confirm">Повтор пароля <span class="required">*</span></label>
+                <div class="pass-wrap">
+                    <input type="password" id="reg-pass-confirm" placeholder="Повторіть пароль" autocomplete="new-password">
+                    <button type="button" class="toggle-pass" data-target="reg-pass-confirm"><i class="fa-solid fa-eye"></i></button>
+                </div>
+                <span class="field-hint"></span>
+            </div>
+            <button type="button" id="btn-register" class="auth-submit">
+                <i class="fa-solid fa-user-plus"></i> Зареєструватись
+            </button>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<div id="profileModal" class="auth-modal-overlay" aria-hidden="true">
+    <div class="auth-modal profile-modal">
+        <div class="auth-modal-header">
+            <h3><i class="fa-solid fa-id-card"></i> Особистий кабінет</h3>
+            <button id="closeProfileModal" class="auth-modal-close" title="Закрити">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="profile-info">
+            <p><i class="fa-solid fa-user"></i> <span id="profile-name-val"></span></p>
+            <p><i class="fa-solid fa-envelope"></i> <span id="profile-email-val"></span></p>
+            <p><i class="fa-solid fa-phone"></i> <span id="profile-phone-val"></span></p>
+        </div>
+        <details class="profile-edit">
+            <summary><i class="fa-solid fa-pen"></i> Редагувати дані</summary>
+            <div class="auth-field">
+                <label for="profile-phone-edit">Новий телефон</label>
+                <input type="tel" id="profile-phone-edit" placeholder="+38 (___) ___ __ __">
+            </div>
+            <div class="auth-field">
+                <label for="profile-old-pass">Поточний пароль</label>
+                <input type="password" id="profile-old-pass" placeholder="Для зміни пароля">
+            </div>
+            <div class="auth-field">
+                <label for="profile-new-pass">Новий пароль</label>
+                <input type="password" id="profile-new-pass" placeholder="Залиште порожнім, якщо не змінюєте">
+                <span class="field-hint">Велика + мала літера, цифра, спецсимвол</span>
+            </div>
+            <p id="profile-msg" class="auth-message" style="display:none;"></p>
+            <button type="button" id="btn-profile-save" class="auth-submit">
+                <i class="fa-solid fa-floppy-disk"></i> Зберегти
+            </button>
+        </details>
+        <h4 class="profile-orders-title"><i class="fa-solid fa-clock-rotate-left"></i> Попередні замовлення</h4>
+        <div id="profile-orders-list" class="profile-orders-list"></div>
+        <button id="btn-logout" class="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Вийти
+        </button>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<div id="adminItemModal" class="auth-modal-overlay" aria-hidden="true">
+    <div class="auth-modal">
+        <div class="auth-modal-header">
+            <h3 id="adminModalTitle"><i class="fa-solid fa-utensils"></i> Страва</h3>
+            <button id="closeAdminItemModal" class="auth-modal-close" title="Закрити">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <form id="adminItemForm" class="auth-form" onsubmit="return false;">
+            <input type="hidden" id="admin-item-id">
+            <div class="auth-field">
+                <label for="admin-item-name">Назва <span class="required">*</span></label>
+                <input type="text" id="admin-item-name" placeholder="Назва страви">
+            </div>
+            <div class="auth-field">
+                <label for="admin-item-type">Категорія <span class="required">*</span></label>
+                <select id="admin-item-type">
+                    <option>Гарячі страви</option>
+                    <option>Салати</option>
+                    <option>Десерт</option>
+                    <option>Напої</option>
+                </select>
+            </div>
+            <div class="auth-field">
+                <label for="admin-item-price">Ціна (грн) <span class="required">*</span></label>
+                <input type="number" id="admin-item-price" placeholder="0.00" min="1" step="0.5">
+            </div>
+            <div class="auth-field">
+                <label for="admin-item-desc">Опис <span class="required">*</span></label>
+                <textarea id="admin-item-desc" placeholder="Короткий опис страви" rows="3"></textarea>
+            </div>
+            <div class="auth-field">
+                <label for="admin-item-badge">Бейдж</label>
+                <input type="text" id="admin-item-badge" placeholder="Хіт / -20% / Новинка">
+            </div>
+            <button type="button" id="btn-admin-save" class="auth-submit">
+                <i class="fa-solid fa-floppy-disk"></i> Зберегти
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Реклама -->
+<div id="adModalOverlay" class="ad-modal-overlay"></div>
+<div id="adModal" class="ad-modal">
+    <div class="ad-modal-header">
+        <span class="ad-label"><i class="fa-solid fa-tag"></i> Спеціальна пропозиція</span>
+        <button id="adModalClose" class="ad-modal-close" disabled title="Зачекайте...">
+            <i class="fa-solid fa-xmark"></i>
+            <span id="adCloseTimer" class="ad-close-timer"></span>
+        </button>
+    </div>
+    <div class="ad-modal-body">
+        <div class="ad-modal-img"><i class="fa-solid fa-percent ad-percent-icon"></i></div>
+        <h3 class="ad-modal-title">-20% на всі десерти!</h3>
+        <p class="ad-modal-desc">Тільки сьогодні — знижка 20% на весь розділ «Десерти».<br>Встигніть скористатись пропозицією!</p>
+        <button class="ad-modal-cta"><i class="fa-solid fa-arrow-right"></i> Переглянути десерти</button>
+    </div>
+</div>
+
+<!-- Кошик -->
+<div id="cartOverlay" class="cart-overlay"></div>
+<aside id="cartPanel" class="cart-panel">
+    <div class="cart-panel-header">
+        <h3><i class="fa-solid fa-cart-shopping"></i> Кошик</h3>
+        <button id="closeCartPanel" class="cart-panel-close" title="Закрити">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <div id="cartItems" class="cart-items">
+        <p id="cartEmpty" class="cart-empty">
+            <i class="fa-solid fa-basket-shopping"></i><br>Кошик порожній
+        </p>
+    </div>
+    <div id="cartFooter" class="cart-footer" hidden>
+        <div class="cart-total-row">
+            <span>Разом:</span>
+            <strong id="cartTotal">0 грн</strong>
+        </div>
+        <button id="cartCheckout" class="cart-checkout-btn">
+            <i class="fa-solid fa-check"></i> Оформити замовлення
+        </button>
+        <button id="cartClear" class="cart-clear-btn">
+            <i class="fa-solid fa-trash"></i> Очистити
+        </button>
+    </div>
+</aside>
+
+
+
+
+<script src="../js/data/News data.js"></script>
+<script src="../js/data/Offers data.js"></script>
+<script src="../js/data/db.js"></script>
+<script src="../js/modules/Carousel.js"></script>
+<script src="../js/modules/News.js"></script>
+<script src="../js/modules/auth.js"></script>
+<script src="../js/modules/admin.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/data/data.js"></script>
+<script src="../js/modules/menu.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../js/modules/Chart.js"></script>
+<script src="../js/modules/init.js"></script>
+
+</body>
+</html>

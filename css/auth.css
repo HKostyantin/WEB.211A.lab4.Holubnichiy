@@ -1,0 +1,397 @@
+/* ═══════════════════════════════════════════════
+   auth.css — стилі авторизації, профілю, адміну
+   ═══════════════════════════════════════════════ */
+
+/* ── Модальний оверлей ── */
+.auth-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 3000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    backdrop-filter: blur(4px);
+}
+.auth-modal-overlay.active {
+    display: flex;
+}
+
+/* ── Саме модальне вікно ── */
+.auth-modal {
+    background: var(--card-bg, #fff);
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.25);
+    padding: 2rem;
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    animation: modalIn .25s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(-20px) scale(.97); }
+    to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+.auth-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+.auth-modal-header h3 {
+    color: var(--main-color, #2e80e5);
+    font-size: 1.25rem;
+    margin: 0;
+}
+.auth-modal-header h3::first-letter { font-size: inherit; color: inherit; }
+
+.auth-modal-close {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: #888;
+    cursor: pointer;
+    transition: color .2s;
+    line-height: 1;
+    padding: .2rem .4rem;
+    border-radius: 6px;
+}
+.auth-modal-close:hover { color: #e74c3c; background: #ffeaea; }
+
+/* ── Таби ── */
+.auth-tabs {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 2px solid #eee;
+    padding-bottom: .5rem;
+}
+.auth-tab {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #aaa;
+    cursor: pointer;
+    padding: .3rem .8rem;
+    border-radius: 6px 6px 0 0;
+    transition: color .2s, background .2s;
+}
+.auth-tab.active {
+    color: var(--main-color, #2e80e5);
+    border-bottom: 2px solid var(--main-color, #2e80e5);
+    margin-bottom: -2px;
+}
+
+/* ── Форма поля ── */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+.auth-field label {
+    font-weight: 600;
+    font-size: .9rem;
+    color: var(--text-color, #222);
+}
+.required { color: #e74c3c; margin-left: 2px; }
+
+.auth-field input,
+.auth-field select,
+.auth-field textarea {
+    padding: .6rem .85rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: .95rem;
+    background: var(--bg-light, #f5f5f5);
+    color: var(--text-color, #222);
+    transition: border-color .2s, box-shadow .2s;
+    width: 100%;
+    box-sizing: border-box;
+}
+.auth-field input:focus,
+.auth-field select:focus,
+.auth-field textarea:focus {
+    outline: none;
+    border-color: var(--main-color, #2e80e5);
+    box-shadow: 0 0 0 3px rgba(46,128,229,.15);
+    background: #fff;
+}
+
+/* Валідаційні стани */
+.auth-field.error input,
+.auth-field.error select,
+.auth-field.error textarea {
+    border-color: #e74c3c;
+    background: #fff8f8;
+}
+.auth-field.success input,
+.auth-field.success select {
+    border-color: #27ae60;
+    background: #f5fff8;
+}
+
+.field-hint {
+    font-size: .78rem;
+    color: #888;
+    min-height: 1rem;
+    line-height: 1.3;
+}
+.auth-field.error .field-hint { color: #e74c3c; font-weight: 600; }
+.auth-field.success .field-hint { color: #27ae60; }
+
+/* Поле з кнопкою ока */
+.pass-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.pass-wrap input { padding-right: 2.8rem; flex: 1; }
+.toggle-pass {
+    position: absolute;
+    right: .5rem;
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: color .2s;
+    padding: .2rem;
+}
+.toggle-pass:hover { color: var(--main-color, #2e80e5); }
+
+/* Кнопка submit */
+.auth-submit {
+    background: var(--main-color, #2e80e5);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: .75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+    margin-top: .3rem;
+}
+.auth-submit:hover { background: #1a6fd4; transform: translateY(-1px); }
+.auth-submit:active { transform: translateY(0); }
+
+/* Повідомлення */
+.auth-message {
+    padding: .7rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: .92rem;
+    margin-top: .5rem;
+}
+.auth-message.success { background: #eafaf1; color: #1e8449; border: 1px solid #a9dfbf; }
+.auth-message.error   { background: #fdf2f2; color: #c0392b; border: 1px solid #f5b7b1; }
+
+.auth-hint {
+    font-size: .85rem;
+    color: #888;
+    text-align: center;
+    margin-top: .3rem;
+}
+.auth-hint a { color: var(--main-color, #2e80e5); font-weight: 600; }
+
+/* Кнопка авторизації в хедері — стан "увійшов" */
+.nav-auth-btn.logged-in {
+    background: #27ae60 !important;
+    border-color: #27ae60 !important;
+}
+
+/* ── Профіль ── */
+.profile-modal { max-width: 480px; }
+
+.profile-info {
+    background: var(--bg-light, #f5f5f5);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+}
+.profile-info p {
+    margin: .35rem 0;
+    font-size: .95rem;
+}
+.profile-info i {
+    color: var(--main-color, #2e80e5);
+    margin-right: .5rem;
+    width: 18px;
+}
+
+.profile-edit summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--main-color, #2e80e5);
+    padding: .5rem 0;
+    user-select: none;
+}
+.profile-edit[open] summary { margin-bottom: .8rem; }
+
+.profile-orders-title {
+    font-size: 1rem;
+    color: var(--main-color, #2e80e5);
+    margin: 1rem 0 .5rem;
+}
+.profile-orders-title::first-letter { font-size: inherit; color: inherit; }
+
+.profile-orders-list { max-height: 200px; overflow-y: auto; }
+
+.profile-order {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem .8rem;
+    background: var(--bg-light, #f5f5f5);
+    border-radius: 8px;
+    padding: .5rem .8rem;
+    margin-bottom: .5rem;
+    font-size: .85rem;
+}
+.order-date  { font-weight: 700; color: #555; white-space: nowrap; }
+.order-items { flex: 1; color: #333; }
+.order-total { font-weight: 700; color: var(--accent-color, #ff9b00); white-space: nowrap; }
+
+.profile-no-orders {
+    color: #999;
+    font-size: .9rem;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.logout-btn {
+    width: 100%;
+    margin-top: 1rem;
+    padding: .65rem;
+    background: #fdf2f2;
+    color: #e74c3c;
+    border: 2px solid #f5b7b1;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: .95rem;
+    transition: background .2s;
+}
+.logout-btn:hover { background: #f9e0e0; }
+
+/* ── Адмін панель ── */
+.admin-panel {
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.admin-add-btn {
+    background: #27ae60;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: .6rem 1.4rem;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+    margin-bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
+.admin-add-btn:hover { background: #1e8449; }
+
+.admin-table-wrap { overflow-x: auto; }
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+    background: var(--card-bg, #fff);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-small);
+}
+.admin-table th {
+    background: var(--main-color, #2e80e5);
+    color: #fff;
+    padding: .7rem 1rem;
+    text-align: left;
+    font-weight: 600;
+}
+.admin-table td {
+    padding: .6rem 1rem;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: #f0f7ff; }
+
+.admin-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: .3rem .5rem;
+    border-radius: 6px;
+    font-size: .9rem;
+    transition: background .2s, color .2s;
+    margin-right: .25rem;
+}
+.admin-btn.edit-btn   { color: var(--main-color, #2e80e5); }
+.admin-btn.edit-btn:hover   { background: #e8f1fd; }
+.admin-btn.delete-btn { color: #e74c3c; }
+.admin-btn.delete-btn:hover { background: #fdf2f2; }
+
+/* ── Попередження кошика ── */
+.checkout-warn {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5000;
+    width: min(500px, calc(100vw - 2rem));
+}
+.checkout-warn-inner {
+    background: #fff3cd;
+    border: 2px solid #ffc107;
+    border-radius: 12px;
+    padding: .9rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    box-shadow: 0 6px 24px rgba(0,0,0,.15);
+    font-size: .92rem;
+    flex-wrap: wrap;
+}
+.checkout-warn-inner i.fa-triangle-exclamation { color: #f39c12; font-size: 1.3rem; flex-shrink: 0; }
+.checkout-warn-inner span { flex: 1; color: #555; }
+.checkout-warn-inner button {
+    background: var(--main-color, #2e80e5);
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: .4rem .9rem;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: .88rem;
+    white-space: nowrap;
+}
+.checkout-warn-inner button:hover { background: #1a6fd4; }
+.checkout-warn-inner .warn-close {
+    background: none;
+    color: #888;
+    padding: .3rem .5rem;
+}
+.checkout-warn-inner .warn-close:hover { background: #eee; color: #333; }
+
+/* ── Адаптив ── */
+@media (max-width: 480px) {
+    .auth-modal { padding: 1.4rem 1rem; }
+    .profile-order { flex-direction: column; gap: .2rem; }
+}

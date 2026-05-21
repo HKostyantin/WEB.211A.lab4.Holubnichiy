@@ -1,0 +1,44 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Адмін",
+      "email": "admin@iceberg.ua",
+      "password": "Admin123!",
+      "phone": "+38 (063) 28 93 682",
+      "role": "admin",
+      "createdAt": "2024-01-01"
+    }
+  ],
+  "menu": [
+    { "id": 1, "name": "Паста Карбонара", "img": "../media/1.jpg", "description": "Класична італійська паста з беконом", "price": 180, "type": "Гарячі страви", "badge": "-10%", "popularity": 42 },
+    { "id": 2, "name": "Чізкейк", "img": "../media/2.jpg", "description": "Ніжний десерт", "price": 80, "type": "Десерт", "badge": "-20%", "popularity": 38 },
+    { "id": 3, "name": "Салат Цезар", "img": "../media/3.jpg", "description": "Салат з куркою", "price": 120, "type": "Салати", "badge": null, "popularity": 29 },
+    { "id": 4, "name": "Борщ", "img": "../media/4.jpg", "description": "Український борщ", "price": 90, "type": "Гарячі страви", "badge": "Хіт", "popularity": 55 },
+    { "id": 5, "name": "Кава Латте", "img": "../media/5.jpg", "description": "Ароматна кава", "price": 60, "type": "Напої", "badge": "Новинка", "popularity": 31 },
+    { "id": 6, "name": "Піца Маргарита", "img": "../media/1.jpg", "description": "Томати, моцарела та свіжий базилік", "price": 210, "type": "Гарячі страви", "badge": "Популярне", "popularity": 47 },
+    { "id": 7, "name": "Грецький салат", "img": "../media/3.jpg", "description": "Свіжі овочі, оливки та сир фета", "price": 145, "type": "Салати", "badge": null, "popularity": 22 },
+    { "id": 8, "name": "Лимонад домашній", "img": "../media/5.jpg", "description": "Освіжаючий напій з цитрусових та м'яти", "price": 55, "type": "Напої", "badge": "Top", "popularity": 18 },
+    { "id": 9, "name": "Брауні", "img": "../media/2.jpg", "description": "Шоколадний десерт з волоським горіхом", "price": 95, "type": "Десерт", "badge": null, "popularity": 25 },
+    { "id": 10, "name": "Стейк із лосося", "img": "../media/1.jpg", "description": "Ніжне філе лосося на грилі з лимоном", "price": 320, "type": "Гарячі страви", "badge": "-15%", "popularity": 33 },
+    { "id": 11, "name": "Курячий бульйон", "img": "../media/4.jpg", "description": "Легкий суп з локшиною та зеленню", "price": 75, "type": "Гарячі страви", "badge": null, "popularity": 19 },
+    { "id": 12, "name": "Салат з тунцем", "img": "../media/3.jpg", "description": "Мікс салату, тунець, яйце та кукурудза", "price": 160, "type": "Салати", "badge": "Новинка", "popularity": 14 },
+    { "id": 13, "name": "Тірамісу", "img": "../media/2.jpg", "description": "Традиційний італійський десерт", "price": 110, "type": "Десерт", "badge": null, "popularity": 36 },
+    { "id": 14, "name": "Чай зелений", "img": "../media/5.jpg", "description": "Класичний листовий чай", "price": 45, "type": "Напої", "badge": null, "popularity": 11 },
+    { "id": 15, "name": "Паста Болоньєзе", "img": "../media/1.jpg", "description": "Паста з м'ясним соусом та томатами", "price": 195, "type": "Гарячі страви", "badge": null, "popularity": 27 },
+    { "id": 16, "name": "Овочі гриль", "img": "../media/3.jpg", "description": "Кабачок, перець, баклажан та томати", "price": 130, "type": "Салати", "badge": "Веган", "popularity": 16 },
+    { "id": 17, "name": "Апельсиновий фреш", "img": "../media/5.jpg", "description": "Свіжовижатий сік з апельсинів", "price": 85, "type": "Напої", "badge": null, "popularity": 20 },
+    { "id": 18, "name": "Яблучний штрудель", "img": "../media/2.jpg", "description": "Теплий десерт з яблуками та корицею", "price": 90, "type": "Десерт", "badge": "Хіт", "popularity": 30 },
+    { "id": 19, "name": "Різотто з грибами", "img": "../media/1.jpg", "description": "Вершковий рис з білими грибами", "price": 220, "type": "Гарячі страви", "badge": null, "popularity": 23 },
+    { "id": 20, "name": "Капучино", "img": "../media/5.jpg", "description": "Кава з густою молочною пінкою", "price": 65, "type": "Напої", "badge": null, "popularity": 28 }
+  ],
+  "offers": [
+    { "id": 1, "title": "Паста Карбонара", "subtitle": "Класика італійської кухні", "description": "Ніжна паста з апетитним беконом, яйцями та сиром Пармезан.", "price": 150, "oldPrice": 180, "badge": "-17%", "icon": "fa-solid fa-bowl-food", "color": "#ff9b00" },
+    { "id": 2, "title": "Комбо: Кава + Десерт", "subtitle": "Щодня до 12:00", "description": "Ароматна кава латте та свіжий чізкейк — ідеальне поєднання.", "price": 120, "oldPrice": 160, "badge": "-25%", "icon": "fa-solid fa-mug-hot", "color": "#2e80e5" },
+    { "id": 3, "title": "Борщ + Пампушки", "subtitle": "Улюблена класика", "description": "Наваристий борщ за домашнім рецептом з пухкими часниковими пампушками.", "price": 110, "oldPrice": 130, "badge": "-15%", "icon": "fa-solid fa-fire-burner", "color": "#e74c3c" },
+    { "id": 4, "title": "Авторський чізкейк", "subtitle": "Десерт тижня", "description": "Ніжний вершковий чізкейк зі свіжими ягодами та карамельним соусом.", "price": 75, "oldPrice": 95, "badge": "-21%", "icon": "fa-solid fa-cake-candles", "color": "#9b59b6" },
+    { "id": 5, "title": "Салат Цезар", "subtitle": "Легко та смачно", "description": "Хрустке романо, соковита куряча грудка, хрустони та соус Цезар.", "price": 105, "oldPrice": 125, "badge": "-16%", "icon": "fa-solid fa-leaf", "color": "#27ae60" }
+  ],
+  "news": [],
+  "orders": []
+}

@@ -1,0 +1,473 @@
+
+.section-title {
+    text-align: center;
+    font-size: 1.6em;
+    color: var(--main-color, #2e80e5);
+    margin: 1.5rem 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+.section-title i {
+    color: var(--accent-color, #ff9b00);
+}
+.section-title::first-letter { font-size: inherit; }
+
+
+/*   КАРУСЕЛЬ*/
+.carousel-section {
+    max-width: 900px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+.carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.carousel-track-container {
+    flex: 1;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+}
+
+.carousel-track {
+    position: relative;
+    min-height: 260px;
+}
+
+/* Один слайд */
+.carousel-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: stretch;
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    pointer-events: none;
+    background: linear-gradient(135deg,
+        color-mix(in srgb, var(--slide-color) 15%, #fff),
+        #fff 70%);
+    min-height: 260px;
+}
+.carousel-slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+    position: relative;
+}
+
+/* Іконка зліва */
+.slide-icon-wrap {
+    width: 120px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--slide-color);
+    border-radius: 14px 0 0 14px;
+    font-size: 3.2rem;
+    color: #fff;
+}
+
+/* Контент слайду */
+.slide-body {
+    flex: 1;
+    padding: 1.4rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    position: relative;
+}
+
+.slide-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--accent-color, #ff9b00);
+    color: #fff;
+    font-size: 0.8em;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.slide-title {
+    font-size: 1.35em;
+    color: var(--slide-color);
+    margin: 0;
+    font-weight: 700;
+}
+
+.slide-subtitle {
+    font-size: 0.82em;
+    color: #888;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.slide-desc {
+    color: #555;
+    font-size: 0.92em;
+    line-height: 1.5;
+    margin: 0.3rem 0 0;
+    flex: 1;
+}
+
+.slide-price-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.slide-price {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--slide-color);
+}
+
+.slide-old-price {
+    font-size: 0.9em;
+    color: #aaa;
+    text-decoration: line-through;
+}
+
+.slide-cta {
+    margin-left: auto;
+    background: var(--slide-color);
+    color: #fff;
+    border-radius: 20px;
+    padding: 0.4rem 1rem;
+    font-size: 0.88em;
+    font-weight: bold;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: opacity 0.2s, transform 0.15s;
+}
+.slide-cta:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+/* Кнопки prev/next */
+.carousel-btn {
+    background: var(--main-color, #2e80e5);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.15s;
+    margin: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.carousel-btn:hover {
+    background: var(--accent-color, #ff9b00);
+    transform: scale(1.1);
+}
+
+/* Dot-індикатори */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 0.8rem;
+}
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: #ccc;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: background 0.3s, transform 0.2s;
+}
+.carousel-dot.active {
+    background: var(--main-color, #2e80e5);
+    transform: scale(1.3);
+}
+
+/* Адаптивність каруселі */
+@media (max-width: 600px) {
+    .slide-icon-wrap { width: 70px; font-size: 2rem; }
+    .slide-body { padding: 1rem; }
+    .slide-title { font-size: 1.1em; }
+    .carousel-btn { width: 32px; height: 32px; font-size: 0.85rem; }
+}
+
+
+/*  СЕКЦІЯ НОВИН */
+.news-section {
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.news-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 1.2rem;
+    margin-top: 1rem;
+}
+
+/*список заголовків */
+.news-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.news-sidebar-item {
+    background: var(--card-bg, #fff);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    cursor: pointer;
+    transition: box-shadow 0.25s, transform 0.2s;
+    border-left: 5px solid #ccc;
+    overflow: hidden;
+}
+.news-sidebar-item:hover {
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    transform: translateX(3px);
+}
+.news-sidebar-item.active {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    transform: translateX(4px);
+}
+
+/* Кольори за статусом — рамка зліва */
+.news-sidebar-item.news-normal         { border-left-color: #3498db; }
+.news-sidebar-item.news-important      { border-left-color: var(--accent-color, #ff9b00); }
+.news-sidebar-item.news-very-important { border-left-color: #e74c3c; }
+
+.news-sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.8rem 1rem;
+}
+
+.news-status-icon {
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+.news-normal         .news-status-icon { color: #3498db; }
+.news-important      .news-status-icon { color: var(--accent-color, #ff9b00); }
+.news-very-important .news-status-icon { color: #e74c3c; }
+
+.news-sidebar-meta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.news-sidebar-title {
+    font-size: 0.88em;
+    font-weight: bold;
+    color: var(--text-color, #222);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+.news-sidebar-date {
+    font-size: 0.74em;
+    color: #999;
+}
+
+.news-arrow {
+    font-size: 0.75em;
+    color: #ccc;
+    flex-shrink: 0;
+    transition: transform 0.3s, color 0.2s;
+}
+.news-sidebar-item.active .news-arrow {
+    transform: rotate(90deg);
+    color: var(--main-color, #2e80e5);
+}
+
+/*Права панель (контент новини)  */
+.news-content-area {
+    min-height: 300px;
+}
+
+.news-placeholder {
+    height: 100%;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    color: #bbb;
+    background: var(--card-bg, #fff);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.news-placeholder i {
+    font-size: 2.4rem;
+}
+.news-placeholder p {
+    font-size: 0.95em;
+    margin: 0;
+}
+
+/* --- Картка відкритої новини --- */
+.news-article {
+    background: var(--card-bg, #fff);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.news-article.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.news-article-header {
+    padding: 1.2rem 1.4rem 0.8rem;
+    border-bottom: 1px solid var(--bg-light, #f5f5f5);
+}
+
+/* Бейдж статусу у відкритій новині */
+.news-article-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78em;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 20px;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.news-normal         .news-article-badge { background: #3498db; }
+.news-important      .news-article-badge { background: var(--accent-color, #ff9b00); }
+.news-very-important .news-article-badge { background: #e74c3c; }
+
+.news-article-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.2em;
+    color: var(--main-color, #2e80e5);
+}
+
+.news-article-date {
+    font-size: 0.8em;
+    color: #999;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.news-article-body {
+    padding: 1rem 1.4rem;
+    font-size: 0.95em;
+    color: var(--text-color, #222);
+    line-height: 1.7;
+}
+.news-article-body p  { margin: 0 0 0.7rem; }
+.news-article-body ul { margin: 0 0 0.7rem 1.2rem; }
+.news-article-body li { margin-bottom: 0.3rem; }
+
+/* Кольорова смуга зліва для статусу */
+.news-normal         .news-article-header { border-left: 5px solid #3498db; }
+.news-important      .news-article-header { border-left: 5px solid var(--accent-color, #ff9b00); }
+.news-very-important .news-article-header { border-left: 5px solid #e74c3c; }
+
+.news-close-btn {
+    margin: 0 1.4rem 1rem;
+    background: var(--bg-light, #f5f5f5);
+    color: #666;
+    border: none;
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: background 0.2s;
+}
+.news-close-btn:hover {
+    background: #ddd;
+    color: #c0392b;
+}
+
+/*Легенда  */
+.news-legend {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+    justify-content: center;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82em;
+    color: #666;
+}
+.legend-item.normal i         { color: #3498db; }
+.legend-item.important i      { color: var(--accent-color, #ff9b00); }
+.legend-item.very-important i { color: #e74c3c; }
+
+/*Адаптивність новин  */
+@media (max-width: 700px) {
+    .news-layout {
+        grid-template-columns: 1fr;
+    }
+    .news-sidebar-item:hover,
+    .news-sidebar-item.active {
+        transform: none;
+    }
+}
+
+
+.news-more-btn {
+    width: 100%;
+    margin-top: 0.5rem;
+    background: var(--bg-light, #f5f5f5);
+    color: var(--main-color, #2e80e5);
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem;
+    font-size: 0.88em;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: background 0.2s;
+}
+.news-more-btn:hover { background: #ddd; }
+
+.news-sidebar-item.news-important .news-sidebar-title,
+.news-sidebar-item.news-very-important .news-sidebar-title {
+    font-weight: bold;
+}
